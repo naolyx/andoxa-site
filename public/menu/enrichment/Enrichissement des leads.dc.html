@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #FAFAF8; }
+  </style>
+</helmet>
+<div data-screen-label="Animation enrichissement leads" style="width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; background: #FAFAF8;">
+  <x-import component-from-global-scope="LeadEnrichAnimation" from="./animations.jsx ./lead-enrichment.jsx" duree="{{ duree }}" lignes="{{ lignes }}" hint-size="100%,100%"></x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;duree&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 8, &quot;min&quot;: 6, &quot;max&quot;: 16, &quot;step&quot;: 1, &quot;unit&quot;: &quot;s&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Animation&quot;}, &quot;lignes&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 3, &quot;min&quot;: 2, &quot;max&quot;: 4, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Animation&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      duree: this.props.duree ?? 8,
+      lignes: this.props.lignes ?? 3,
+    };
+  }
+}
+</script>
+</body>
+</html>

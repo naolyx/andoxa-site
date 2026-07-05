@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #FAFAF8; }
+  </style>
+</helmet>
+<div data-screen-label="Animation web scraping" style="width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; background: #FAFAF8;">
+  <x-import component-from-global-scope="WebScrapingAnimation" from="./animations.jsx ./web-scraping.jsx" duree="{{ duree }}" hint-size="100%,100%"></x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;duree&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 8, &quot;min&quot;: 6, &quot;max&quot;: 20, &quot;step&quot;: 1, &quot;unit&quot;: &quot;s&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Animation&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      duree: this.props.duree ?? 8,
+    };
+  }
+}
+</script>
+</body>
+</html>

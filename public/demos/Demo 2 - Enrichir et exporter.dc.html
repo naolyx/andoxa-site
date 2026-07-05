@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #EFEEE9; }
+  @keyframes andoxaShimmer { 0% { background-position: -180% 0; } 100% { background-position: 180% 0; } }
+  @keyframes andoxaDot { 0%, 70%, 100% { transform: translateY(0); opacity: .35; } 35% { transform: translateY(-3px); opacity: 1; } }
+</style>
+</helmet>
+<div style="width:1280px; height:720px; background:#FAFAF8; border:1px solid #E3E1DB; border-radius:14px; overflow:hidden; box-shadow:0 24px 60px rgba(26,29,35,0.10); font-family:'Geist',-apple-system,sans-serif; color:#1A1D23; -webkit-font-smoothing:antialiased; display:flex; flex-direction:row; position:relative;">
+
+  <!-- NAV RAIL -->
+  <aside style="flex:none; width:56px; height:100%; z-index:30; background:#F7F6F3; border-right:1px solid #EAECEF; display:flex; flex-direction:column; padding:13px 0;">
+    <div style="display:flex; align-items:center; margin:0 8px 10px; padding:7px 11px;">
+      <img src="assets/andoxa-mark-tight.png" alt="Andoxa" style="width:20px; height:20px; display:block;">
+    </div>
+    <nav style="display:flex; flex-direction:column; gap:2px; margin-top:6px;">
+      <div style="display:flex; justify-content:center; margin:0 8px; padding:9px 11px; border-radius:9px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA1AB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </div>
+      <div style="display:flex; justify-content:center; margin:0 8px; padding:9px 11px; border-radius:9px; color:var(--accent); background:var(--accent-wash);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+      </div>
+      <div style="display:flex; justify-content:center; margin:0 8px; padding:9px 11px; border-radius:9px;">
+        <span style="width:7px; height:7px; border-radius:2px; background:#C2C7CE;"></span>
+      </div>
+    </nav>
+    <div style="margin-top:auto; display:flex; flex-direction:column; gap:2px; align-items:center;">
+      <div style="display:flex; justify-content:center; margin:0 8px; padding:9px 11px; border-radius:9px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BA1AB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </div>
+      <div style="width:26px; height:26px; border-radius:50%; background:#4A4F58; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; margin-top:4px;">SB</div>
+    </div>
+  </aside>
+
+  <div style="flex:1; min-width:0; display:flex; flex-direction:column; height:100%; position:relative; z-index:1;">
+
+    <!-- TOP BAR -->
+    <header style="display:flex; align-items:center; gap:16px; height:52px; flex-shrink:0; padding:0 18px; border-bottom:1px solid #EAECEF; background:#FAFAF8;">
+      <div style="display:flex; align-items:center; gap:8px; font-size:13px; min-width:0;">
+        <span style="color:#9BA1AB; white-space:nowrap;">Espaces</span>
+        <span style="color:#C2C7CE;">/</span>
+        <span style="font-weight:500; color:#1A1D23; white-space:nowrap;">France Web Agencies SEO — TPE France</span>
+      </div>
+    </header>
+
+    <div style="flex:1; min-height:0; display:flex;">
+
+      <!-- LEFT: CHAT -->
+      <div style="width:30%; flex:0 0 auto; min-width:0; display:flex; flex-direction:column; min-height:0; border-right:1px solid #EAECEF;">
+        <div style="flex:1; overflow:hidden; padding:22px 22px 8px; display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; justify-content:flex-end; opacity:{{ userOp }}; transform:translateY({{ userShift }});">
+            <div style="max-width:82%; background:#F1F0EC; border:1px solid #EAE8E2; border-radius:12px 12px 4px 12px; padding:9px 13px; font-size:13.5px; line-height:1.5; color:#1A1D23;">{{ userText }}</div>
+          </div>
+          <div style="display:flex; gap:11px; opacity:{{ agentBlockOp }};">
+            <div style="width:26px; height:26px; border-radius:7px; background:var(--accent-wash); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <img src="assets/andoxa-mark-tight.png" alt="" style="width:13px; height:13px; display:block;">
+            </div>
+            <div style="min-width:0; flex:1; position:relative;">
+              <div style="display:flex; align-items:center; gap:5px; height:24px; opacity:{{ dotsOp }}; position:absolute; top:0; left:0;">
+                <span style="width:6px; height:6px; border-radius:50%; background:#9BA1AB; animation:andoxaDot 1s ease-in-out infinite;"></span>
+                <span style="width:6px; height:6px; border-radius:50%; background:#9BA1AB; animation:andoxaDot 1s ease-in-out infinite; animation-delay:.15s;"></span>
+                <span style="width:6px; height:6px; border-radius:50%; background:#9BA1AB; animation:andoxaDot 1s ease-in-out infinite; animation-delay:.3s;"></span>
+              </div>
+              <div style="opacity:{{ msgOp }};">
+                <div style="font-size:13.5px; line-height:1.6; color:#1A1D23;">Je complète les fondateurs, emails vérifiés et téléphones de chaque agence, puis je prépare l'export.</div>
+                <div style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:#F7F6F3; border:1px solid #EAE8E2; border-radius:10px; padding:8px 12px; font-size:12.5px; color:#4A4F58; font-variant-numeric:tabular-nums; opacity:{{ statusOp }};">
+                  <span style="width:7px; height:7px; border-radius:50%; background:{{ statusDot }};"></span>
+                  <span style="font-weight:500; color:#1A1D23;">{{ statusText }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- composer (fixed) -->
+        <div style="padding:12px 18px 18px; flex-shrink:0;">
+          <div style="display:flex; align-items:flex-end; gap:10px; background:#FFFFFF; border:1px solid {{ composerBorder }}; border-radius:12px; padding:9px 9px 9px 14px; box-shadow:{{ composerShadow }};">
+            <button style="width:30px; height:30px; flex-shrink:0; border:1px solid #E3E6EA; border-radius:8px; background:#FFFFFF; color:#9BA1AB; display:flex; align-items:center; justify-content:center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <div style="flex:1; min-width:0; position:relative; font-size:13.5px; line-height:1.5; color:#1A1D23; padding:5px 0; min-height:20px;">
+              <span style="position:absolute; left:0; top:5px; color:#9BA1AB; opacity:{{ placeholderOp }}; pointer-events:none; white-space:nowrap;">Que veux-tu faire ensuite ?</span>
+              <span style="overflow-wrap:anywhere;">{{ fieldText }}<span style="display:inline-block; width:1.5px; height:15px; background:var(--accent); margin-left:1px; vertical-align:-2px; opacity:{{ caretOp }};"></span></span>
+            </div>
+            <button style="width:32px; height:32px; flex-shrink:0; border:none; border-radius:8px; background:{{ sendBg }}; display:flex; align-items:center; justify-content:center; transform:scale({{ sendScale }});">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ sendStroke }}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TABLE -->
+      <div style="flex:1; min-width:0; overflow:hidden;">
+        <div style="padding:22px 24px 24px; height:100%; display:flex; flex-direction:column;">
+          <div style="position:relative; margin-bottom:14px; flex-shrink:0;">
+            <div aria-hidden="true" style="position:absolute; inset:-22px -24px -8px; z-index:0; pointer-events:none; opacity:0.06; background-image:url('assets/topography.svg'); background-size:560px; background-repeat:repeat; -webkit-mask-image:linear-gradient(to bottom, #000 45%, transparent 100%); mask-image:linear-gradient(to bottom, #000 45%, transparent 100%);"></div>
+            <div style="position:relative; z-index:1;">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+                <h2 style="font-family:'Fraunces',serif; font-size:19px; font-weight:600; letter-spacing:-0.01em; margin:0;">Agences web recrutent commercial</h2>
+                <span style="display:inline-flex; align-items:center; gap:6px; background:#F4F5F7; color:#4A4F58; font-size:11.5px; font-weight:500; padding:3px 9px; border-radius:6px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6C727C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  Job Posting Search
+                </span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; color:#6C727C; font-variant-numeric:tabular-nums;">
+                <span><span style="font-weight:600; color:#1A1D23;">22</span> leads estimés</span>
+                <span style="color:#C2C7CE;">·</span>
+                <span><span style="font-weight:600; color:#1A1D23;">4,7 crédits</span> <span style="color:#9BA1AB;">(~0,06 €/lead)</span></span>
+                <span style="color:#C2C7CE;">·</span>
+                <span><span style="font-weight:600; color:#1A1D23;">68 %</span> qualifiés</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-shrink:0;">
+            <span style="font-size:12.5px; color:#6C727C; font-variant-numeric:tabular-nums;">Aperçu de <span style="color:#1A1D23; font-weight:500;">22 leads</span> · 8 colonnes</span>
+            <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+              <span style="display:inline-flex; align-items:center; gap:6px; background:#E6F4EA; color:#1B7A43; border:1px solid #C9E9D4; font-size:12px; font-weight:600; padding:4px 10px; border-radius:7px; white-space:nowrap; font-variant-numeric:tabular-nums; opacity:{{ counterOp }}; transform:translateX({{ counterShift }});">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22A55A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                22 leads prêts
+              </span>
+              <button style="width:32px; height:32px; border:1px solid #DDE0E5; border-radius:8px; background:#FFFFFF; display:flex; align-items:center; justify-content:center;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6C727C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12"></path><path d="M3 12h9"></path><path d="M3 18h6"></path><path d="M17 8l3-3 3 3"></path><path d="M20 5v14"></path></svg>
+              </button>
+              <button style="display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-size:13px; font-weight:500; color:#fff; background:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; transform:scale({{ exportScale }}); box-shadow:{{ exportShadow }};">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Envoyer &amp; exporter
+              </button>
+            </div>
+          </div>
+
+          <div style="border:1px solid #E3E6EA; border-radius:12px; overflow:hidden; background:#FFFFFF; flex:1; min-height:0;">
+            <table style="width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;">
+              <thead>
+                <tr style="background:#FBFBFC;">
+                  <th style="width:38px; padding:9px 0 9px 14px; border-bottom:1px solid #EAECEF;"><span style="display:block; width:15px; height:15px; border:1.5px solid #DDE0E5; border-radius:4px; background:#FFFFFF;"></span></th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF; width:86px;">Fit</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Agence</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Domaine</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Fondateur</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Email vérifié</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Téléphone</th>
+                  <th style="text-align:left; font-size:10.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9BA1AB; padding:9px 14px; border-bottom:1px solid #EAECEF;">Ville</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ rows }}" as="row" hint-placeholder-count="0">
+                  <tr style="background:{{ row.rowBg }}; transition:background .35s;">
+                    <td style="padding:9px 0 9px 14px; border-bottom:1px solid #F1F1F0;">
+                      <span style="display:flex; width:15px; height:15px; border:1.5px solid {{ row.checkBorder }}; border-radius:4px; background:{{ row.checkBg }}; align-items:center; justify-content:center; transition:background .25s, border-color .25s;">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:{{ row.checkOp }};"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:12px; padding:2px 7px 2px 8px; border-radius:6px; background:{{ row.fitBg }}; color:{{ row.fitText }};">
+                        <span style="width:6px; height:6px; border-radius:50%; background:{{ row.fitDot }};"></span>{{ row.score }}
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="display:inline-flex; align-items:center; gap:9px;">
+                        <span style="width:20px; height:20px; border-radius:5px; flex-shrink:0; display:inline-flex; overflow:hidden;">{{ row.logoEl }}</span>
+                        <span style="font-size:13px; font-weight:500; color:#1A1D23; white-space:nowrap;">{{ row.name }}</span>
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:#4A4F58; white-space:nowrap;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C2C7CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        {{ row.domain }}
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="position:relative; display:inline-flex; align-items:center; height:16px; min-width:112px;">
+                        <span style="position:absolute; left:0; width:100px; height:9px; border-radius:5px; opacity:{{ row.fShimmerOp }}; background:linear-gradient(90deg, #EFEEE9 25%, #F6F5F1 50%, #EFEEE9 75%); background-size:200% 100%; animation:andoxaShimmer 1.3s linear infinite;"></span>
+                        <span style="position:absolute; left:0; font-size:13px; color:#1A1D23; white-space:nowrap; opacity:{{ row.fTextOp }};">{{ row.founder }}</span>
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="position:relative; display:inline-flex; align-items:center; height:16px; min-width:128px;">
+                        <span style="position:absolute; left:0; width:112px; height:9px; border-radius:5px; opacity:{{ row.eShimmerOp }}; background:linear-gradient(90deg, #EFEEE9 25%, #F6F5F1 50%, #EFEEE9 75%); background-size:200% 100%; animation:andoxaShimmer 1.3s linear infinite;"></span>
+                        <span style="position:absolute; left:0; font-size:12.5px; color:var(--accent-int); white-space:nowrap; opacity:{{ row.eTextOp }};">{{ row.email }}</span>
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0;">
+                      <span style="position:relative; display:inline-flex; align-items:center; height:16px; min-width:112px;">
+                        <span style="position:absolute; left:0; width:104px; height:9px; border-radius:5px; opacity:{{ row.pShimmerOp }}; background:linear-gradient(90deg, #EFEEE9 25%, #F6F5F1 50%, #EFEEE9 75%); background-size:200% 100%; animation:andoxaShimmer 1.3s linear infinite;"></span>
+                        <span style="position:absolute; left:0; font-size:12.5px; color:#4A4F58; white-space:nowrap; opacity:{{ row.pTextOp }}; font-variant-numeric:tabular-nums;">{{ row.phone }}</span>
+                      </span>
+                    </td>
+                    <td style="padding:9px 10px; border-bottom:1px solid #F1F1F0; font-size:12.5px; color:#4A4F58; white-space:nowrap;">{{ row.ville }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:11.5px; color:#9BA1AB; margin:12px 2px 0; flex-shrink:0;">{{ footerText }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 720 } }">
+class Component extends DCLogic {
+  state = { tick: 0 };
+  componentDidMount() {
+    const r = document.documentElement;
+    r.style.setProperty('--accent', '#0052D9');
+    r.style.setProperty('--accent-hover', '#0047BD');
+    r.style.setProperty('--accent-int', '#1A66E0');
+    r.style.setProperty('--accent-wash', '#EDF3FF');
+    r.style.setProperty('--accent-tint', '#D6E4FF');
+    this.CYCLE = 15600;
+    this.start = performance.now();
+    const loop = (now) => {
+      this.setState({ tick: (now - this.start) % this.CYCLE });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  fit(s) {
+    return { fitBg: '#E6F4EA', fitText: '#1B7A43', fitDot: '#22A55A' };
+  }
+  renderVals() {
+    const t = this.state.tick;
+    const C = this.clamp.bind(this);
+    const query = 'Enrichis les contacts et prépare l\u2019export';
+
+    const T_TYPE_START = 400, T_TYPE_END = 2700, T_CLEAR = 3050;
+    const T_USER = 3000, T_DOTS = 3350, T_MSG = 4150;
+    const T_FOUND = 4400, F_STAG = 210;
+    const T_EMAIL = 6300, E_STAG = 210;
+    const T_PHONE = 8200, P_STAG = 210;
+    const T_EXPORT = 10500;
+    const T_FADE = 14300, FADE_DUR = 900;
+    const N = 8;
+    const resetFade = t > T_FADE ? C(1 - (t - T_FADE) / FADE_DUR, 0, 1) : 1;
+    // enrichment rewind so shimmer returns before loop
+    const T_REWIND = 14300;
+    const endBlend = t > T_REWIND ? C(1 - (t - T_REWIND) / 600, 0, 1) : 1;
+
+    // composer typing
+    let shown = 0;
+    if (t >= T_TYPE_START && t < T_TYPE_END) {
+      shown = Math.floor(((t - T_TYPE_START) / (T_TYPE_END - T_TYPE_START)) * query.length);
+    } else if (t >= T_TYPE_END && t < T_CLEAR) { shown = query.length; }
+    const fieldText = (t >= T_TYPE_START && t < T_CLEAR) ? query.slice(0, shown) : '';
+    const typing = t >= T_TYPE_START && t < T_CLEAR;
+    const caretOp = typing ? (Math.floor(t / 500) % 2 === 0 ? 1 : 0.15) : 0;
+    const placeholderOp = fieldText === '' ? 1 : 0;
+    const sendActive = fieldText.length > 0;
+    const pulse = t > T_TYPE_END - 40 && t < T_CLEAR ? Math.sin(C((t - (T_TYPE_END - 40)) / (T_CLEAR - T_TYPE_END + 40), 0, 1) * Math.PI) : 0;
+    const sendScale = (1 + 0.16 * pulse).toFixed(3);
+
+    const userP = C((t - T_USER) / 300, 0, 1) * resetFade;
+    const agentBlockOp = C((t - T_DOTS) / 250, 0, 1) * resetFade;
+    const dotsOp = t < T_MSG ? C((t - T_DOTS) / 200, 0, 1) : C(1 - (t - T_MSG) / 200, 0, 1);
+    const msgOp = C((t - T_MSG) / 300, 0, 1);
+
+    const raw = [
+      ['Notion', 'notion.so', 'Camille Deschamps', 'camille@notion.so', 'Paris', 93, 'assets/logos/notion.png'],
+      ['Figma', 'figma.com', 'Théo Marchand', 'theo@figma.com', 'Lyon', 88, 'assets/logos/figma.png'],
+      ['Linear', 'linear.app', 'Sofia Benali', 'sofia@linear.app', 'Marseille', 85, 'assets/logos/linear.png'],
+      ['Slack', 'slack.com', 'Julien Faure', 'j.faure@slack.com', 'Toulouse', 84, 'assets/logos/slack.png'],
+      ['Stripe', 'stripe.com', 'Léa Girard', 'lea@stripe.com', 'Nantes', 82, 'assets/logos/stripe.png'],
+      ['Airtable', 'airtable.com', 'Nadia Haddad', 'nadia@airtable.com', 'Montpellier', 79, 'assets/logos/airtable.png'],
+      ['Vercel', 'vercel.com', 'Marc Lefèvre', 'm.lefevre@vercel.com', 'Paris', 77, 'assets/logos/vercel.png'],
+      ['Canva', 'canva.com', 'Hugo Bertrand', 'hugo@canva.com', 'Bordeaux', 76, 'assets/logos/canva.png']
+    ];
+    const phones = ['06 84 60 12 34', '06 72 11 45 67', '06 91 32 78 90', '06 61 20 43 21', '06 40 15 67 89', '06 67 58 24 13', '06 76 42 09 88', '06 56 30 71 46'];
+    let enrichedF = 0, enrichedE = 0, enrichedP = 0;
+    const rows = raw.map((r, i) => {
+      const f = this.fit(r[5]);
+      const fp = C((t - (T_FOUND + i * F_STAG)) / 300, 0, 1);
+      if (fp > 0.6) enrichedF++;
+      const ep = C((t - (T_EMAIL + i * E_STAG)) / 300, 0, 1);
+      if (ep > 0.6) enrichedE++;
+      const pp = C((t - (T_PHONE + i * P_STAG)) / 300, 0, 1);
+      if (pp > 0.6) enrichedP++;
+      const fTextOp = Math.min(fp, endBlend);
+      const eTextOp = Math.min(ep, endBlend);
+      const pTextOp = Math.min(pp, endBlend);
+      // selection sweep during export
+      const selP = C((t - (T_EXPORT + i * 55)) / 260, 0, 1) * resetFade;
+      const selected = selP > 0.5;
+      return {
+        name: r[0], initial: r[0].charAt(0).toUpperCase(), domain: r[1],
+        founder: r[2], email: r[3], ville: r[4], score: r[5], phone: phones[i],
+        logoEl: React.createElement('img', { src: r[6], alt: '', style: { width: '20px', height: '20px', objectFit: 'cover', borderRadius: '5px', display: 'block' } }),
+        fitBg: f.fitBg, fitText: f.fitText, fitDot: f.fitDot,
+        rowBg: selected ? '#F3F2EF' : '#FFFFFF',
+        checkBg: selected ? '#6C727C' : '#FFFFFF',
+        checkBorder: selected ? '#6C727C' : '#DDE0E5',
+        checkOp: selected ? 1 : 0,
+        fShimmerOp: (1 - fTextOp).toFixed(3), fTextOp: fTextOp.toFixed(3),
+        eShimmerOp: (1 - eTextOp).toFixed(3), eTextOp: eTextOp.toFixed(3),
+        pShimmerOp: (1 - pTextOp).toFixed(3), pTextOp: pTextOp.toFixed(3)
+      };
+    });
+
+    // status line
+    let statusText, statusDot;
+    if (t >= T_EXPORT - 100) { statusText = '22 leads prêts à exporter'; statusDot = '#22A55A'; }
+    else if (enrichedP > 0) { statusText = 'Téléphones trouvés — ' + enrichedP + '/' + N; statusDot = '#0052D9'; }
+    else if (enrichedE > 0) { statusText = 'Emails vérifiés — ' + enrichedE + '/' + N; statusDot = '#0052D9'; }
+    else if (enrichedF > 0) { statusText = 'Fondateurs trouvés — ' + enrichedF + '/' + N; statusDot = '#0052D9'; }
+    else { statusText = 'Enrichissement des fiches…'; statusDot = '#0052D9'; }
+    const statusOp = C((t - (T_FOUND - 100)) / 300, 0, 1);
+
+    // export emphasis
+    const exportP = C((t - T_EXPORT) / 400, 0, 1) * resetFade;
+    const exportScale = (1 + 0.05 * Math.sin(C((t - T_EXPORT) / 800, 0, 1) * Math.PI)).toFixed(3);
+    const glow = exportP;
+    const exportShadow = '0 0 0 ' + (glow * 4).toFixed(1) + 'px var(--accent-tint), 0 8px 22px rgba(0,82,217,' + (0.22 * glow).toFixed(3) + ')';
+    const counterOp = exportP.toFixed(3);
+    const counterShift = ((1 - exportP) * 8).toFixed(1) + 'px';
+
+    const footerText = t >= T_EXPORT - 100
+      ? '22 des 22 leads qualifiés · sélection prête pour l\u2019export.'
+      : (enrichedP >= N ? 'Enrichissement terminé · préparation de l\u2019export…' : 'Enrichissement automatique en cours — fondateur, email vérifié, téléphone…');
+
+    return {
+      rows,
+      userText: query, userOp: userP.toFixed(3), userShift: ((1 - userP) * 6).toFixed(1) + 'px',
+      agentBlockOp: agentBlockOp.toFixed(3), dotsOp: dotsOp.toFixed(3), msgOp: msgOp.toFixed(3),
+      statusText, statusDot, statusOp: (statusOp * msgOp).toFixed(3),
+      fieldText, caretOp: caretOp.toFixed(2), placeholderOp,
+      sendBg: sendActive ? 'var(--accent)' : '#E3E6EA',
+      sendStroke: sendActive ? '#fff' : '#9BA1AB',
+      sendScale,
+      composerBorder: typing ? 'var(--accent-int)' : '#DDE0E5',
+      composerShadow: typing ? '0 8px 26px rgba(26,29,35,0.07), 0 0 0 3px var(--accent-tint)' : '0 6px 20px rgba(26,29,35,0.05)',
+      exportScale, exportShadow, counterOp, counterShift,
+      footerText
+    };
+  }
+}
+</script>
+</body>
+</html>
